@@ -1,0 +1,6 @@
+{
+  "name": "SuporTEA",
+  "description": "Um espaço seguro para você se cuidar, no seu tempo e do seu jeito. Apoio sensorial, regulação emocional, rotina visual e cartões de comunicação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
