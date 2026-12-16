@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CalendarCheck2, Home, MessageSquareText, SlidersHorizontal, Wind, X } from 'lucide-react';
 import { CommunicationScreen } from './components/CommunicationScreen';
-import { HomeScreen } from './components/HomeScreen';
+import { HomeScreen } from './components/HomeScreenProps';
 import { RoutineDiaryScreen } from './components/RoutineDiaryScreen';
 import { SensoryScreen } from './components/SensoryScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
@@ -41,7 +41,9 @@ export default function App() {
   const [preferences, setPreferences] = useState<UserPreferences>(() =>
     loadFromStorage('suportea_preferences', DEFAULT_PREFERENCES)
   );
-  const [screen, setScreen] = useState<AppScreen>('welcome');
+  const [screen, setScreen] = useState<AppScreen>(() =>
+    preferences.hasCompletedWelcome ? 'home' : 'welcome'
+  );
   const [routineSteps, setRoutineSteps] = useState<RoutineStep[]>(() =>
     loadFromStorage('suportea_routine', DEFAULT_ROUTINE_STEPS)
   );
